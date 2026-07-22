@@ -68,10 +68,48 @@ class LeftContainer(QWidget):
         # Left-Bottom Container
         self.leftBottomC = QWidget()
         leftBottomC = self.leftBottomC
-
         leftBottomLayout = QVBoxLayout()
         leftBottomLayout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         leftBottomC.setLayout(leftBottomLayout)
+        leftBottomC.setStyleSheet("""
+            QWidget {
+            background-color: #000000;
+            border: 2px solid #ffffff;
+            border-radius: 5px;
+            padding: 0px;
+            }
+        """)
+
+        self.increaseFontSize = QPushButton()
+        increaseFontSize = self.increaseFontSize
+        increaseFontSize.setFixedSize(QSize(30, 30))
+        increaseFontSize.setCursor(Qt.CursorShape.PointingHandCursor)
+        increaseFontSize.setStyleSheet("""
+            QPushButton {
+            background-color: #ffffff;
+            border: 2px solid #4a90e2;
+            border-radius: 5px;
+            padding: 8px;}
+        """)
+        increaseFontSize.setIcon(QtGui.QIcon('arrowUp.png'))
+        increaseFontSize.setIconSize(QSize(30, 30))
+
+        self.decreaseFontSize = QPushButton()
+        decreaseFontSize = self.decreaseFontSize
+        decreaseFontSize.setFixedSize(QSize(30, 30))
+        decreaseFontSize.setCursor(Qt.CursorShape.PointingHandCursor)
+        decreaseFontSize.setStyleSheet("""
+            QPushButton {
+            background-color: #ffffff;
+            border: 2px solid #4a90e2;
+            border-radius: 5px;
+            padding: 8px;}
+        """)
+        decreaseFontSize.setIcon(QtGui.QIcon('arrowDown.png'))
+        decreaseFontSize.setIconSize(QSize(30, 30))
+
+        leftBottomLayout.addWidget(increaseFontSize)
+        leftBottomLayout.addWidget(decreaseFontSize)
         
         # TODO: Widgets for left bottom container (add to bottom layout)
 
@@ -112,8 +150,11 @@ class MiddleContainer(QWidget):
             border-radius: 5px;
             padding: 8px;
             font-family: "Segoe UI", Arial;
-            font-size: 14px;}
+            }
         """)
+        textInputField.setFontPointSize(14.0)
+        textInputField.setCursorWidth(2)
+        textInputField.ensureCursorVisible()
 
         middleLayout.addWidget(textInputField)
 
@@ -199,6 +240,9 @@ class MainWindow(QMainWindow):
 
         self.rightPart = RightContainer()
 
+        self.leftPart.increaseFontSize.clicked.connect(lambda: self.resizeFontBy(1))
+        self.leftPart.decreaseFontSize.clicked.connect(lambda: self.resizeFontBy(-1))
+
         # Main Container
         self.mainContainer = QWidget()
         mainLayout = QHBoxLayout()
@@ -275,6 +319,16 @@ class MainWindow(QMainWindow):
         openedFileField.setText(inhalt)
         openedFileField.setDocumentTitle(txtpath)
         file.close()
+
+    def resizeFontBy(self, offset):
+        textInput = self.middlePart.textInputField
+        oldFontSize = textInput.fontPointSize()
+        textInput.setFontPointSize(oldFontSize + offset)
+        
+        chat = self.rightPart.chat
+        chat.setText("Changed font size from " + str(oldFontSize) + " to " + str(oldFontSize + offset))
+
+
 
 app = QApplication(sys.argv)
 
